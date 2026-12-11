@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 // swap in a shared store (e.g. @upstash/ratelimit) — the call sites stay the same.
 const WINDOW_MS = Number(process.env.RATE_LIMIT_WINDOW_MS ?? 60_000);
 const MAX_REQ = Number(process.env.RATE_LIMIT_MAX ?? 20);
-const MAX_BODY = Number(process.env.MAX_BODY_BYTES ?? 15_000_000); // ~15MB, covers base64 images
+const MAX_BODY = Number(process.env.MAX_BODY_BYTES ?? 100_000); // text-only prompts
 
 type Bucket = { count: number; reset: number };
 const buckets = new Map<string, Bucket>();

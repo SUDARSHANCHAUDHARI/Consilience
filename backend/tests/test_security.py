@@ -64,3 +64,16 @@ def test_correct_token_accepted(mock_call, _mock_save):
     main.API_TOKEN = "s3cret"
     r = client.post("/api/query", json={"query": "hi"}, headers={"Authorization": "Bearer s3cret"})
     assert r.status_code == 200
+
+
+@patch("backend.main.save_conversation")
+@patch("backend.main.APIClient.call_model", new_callable=AsyncMock)
+def test_forged_forwarded_for_does_not_bypass_rate_limit(mock_call, _mock_save):
+    mock_call.return_value = "ok"
+    main.MAX_QUERY_CHARS = 8000
+    main.RATE_MAX = 3
+    codes = [
+        client.post("/api/query", json={"query": "hi"}, headers={"X-Forwarded-For": f"10.0.0.{i}"}).status_code
+        for i in range(4)
+    ]
+    assert codes[3] == 429
