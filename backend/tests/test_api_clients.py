@@ -138,3 +138,12 @@ class TestResponseParsing:
         with patch("httpx.AsyncClient.post", new_callable=AsyncMock, return_value=resp):
             with pytest.raises(ValueError, match="Unexpected Google response format"):
                 await GoogleClient.call("google/gemini-2.0-flash", "hi")
+
+
+async def test_google_key_sent_in_header_not_url(monkeypatch):
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
+    resp = mock_response({"candidates": [{"content": {"parts": [{"text": "Hello!"}]}}]})
+    with patch("httpx.AsyncClient.post", new_callable=AsyncMock, return_value=resp) as post:
+        await GoogleClient.call("google/gemini-2.0-flash", "hi")
+    assert "test-key" not in post.call_args.args[0]
+    assert post.call_args.kwargs["headers"]["x-goog-api-key"] == "test-key"

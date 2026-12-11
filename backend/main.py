@@ -27,7 +27,7 @@ cors_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -45,9 +45,8 @@ _hits: Dict[str, deque] = {}
 
 
 def _client_ip(request: Request) -> str:
-    fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        return fwd.split(",")[0].strip()
+    # Never read X-Forwarded-For here: clients can forge it to dodge the limit.
+    # Behind a proxy, run uvicorn with --proxy-headers --forwarded-allow-ips=<proxy>.
     return request.client.host if request.client else "unknown"
 
 

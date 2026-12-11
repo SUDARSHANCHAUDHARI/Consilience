@@ -108,8 +108,9 @@ class GoogleClient:
             payload["systemInstruction"] = {"parts": [{"text": system}]}
         async with httpx.AsyncClient() as client:
             response = await client.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}",
-                headers={"Content-Type": "application/json"},
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent",
+                # Header, not ?key=: httpx errors include the URL and main.py logs them.
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
                 json=payload,
                 timeout=60.0,
             )
