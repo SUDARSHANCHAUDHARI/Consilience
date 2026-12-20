@@ -1,5 +1,7 @@
 # Consilience 🧠🔭
 
+**Project page:** https://consilience-ai.sudarshantechlabs.com
+
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
 [![Python](https://img.shields.io/badge/Python-backend-3776AB.svg)](https://www.python.org/)
 [![Claude](https://img.shields.io/badge/Claude-Sonnet%204.6-7c3aed.svg)](https://www.anthropic.com/)
